@@ -1,0 +1,1 @@
+import ComandaPanel from '@/components/ComandaPanel'; export const runtime='nodejs'; export const dynamic='force-dynamic'; export default async function Page({params}:{params:Promise<{id:string}>}){const {id}=await params;return <ComandaPanel id={Number(id)}/>}

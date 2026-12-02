@@ -1,0 +1,4 @@
+export const runtime='nodejs'; export const dynamic='force-dynamic';
+import { NextResponse } from 'next/server'; import { requireSession } from '@/server/auth/session'; import { alterarItem } from '@/server/services/comandas'; import { jsonBody,errorResponse } from '@/server/http';
+export async function PATCH(request:Request,{params}:{params:Promise<{id:string;itemId:string}>}){try{const user=await requireSession();const p=await params;const body=await jsonBody(request);const c=await alterarItem(Number(p.id),Number(p.itemId),typeof body?.quantidade==='number'?body.quantidade:null,false,user);return NextResponse.json(c);}catch(e){return errorResponse(e);} }
+export async function DELETE(_request:Request,{params}:{params:Promise<{id:string;itemId:string}>}){try{const user=await requireSession();const p=await params;const c=await alterarItem(Number(p.id),Number(p.itemId),null,true,user);return NextResponse.json(c);}catch(e){return errorResponse(e);} }

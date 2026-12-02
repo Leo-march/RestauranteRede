@@ -1,0 +1,3 @@
+export const runtime='nodejs'; export const dynamic='force-dynamic';
+import { NextResponse } from 'next/server'; import { requireSession } from '@/server/auth/session'; import { pagarComanda } from '@/server/services/comandas'; import { jsonBody,errorResponse } from '@/server/http';
+export async function POST(request:Request,{params}:{params:Promise<{id:string}>}){try{const user=await requireSession();const {id}=await params;const body=await jsonBody(request);if(!body)return NextResponse.json({erro:'JSON inválido',codigo:'VALIDATION_ERROR'},{status:400});const c=await pagarComanda(Number(id),body.forma as 'dinheiro'|'cartao'|'pix',Number(body.valor_centavos),user);return NextResponse.json(c);}catch(e){return errorResponse(e);} }

@@ -1,0 +1,3 @@
+export const runtime='nodejs'; export const dynamic='force-dynamic';
+import { NextResponse } from 'next/server'; import { requireSession } from '@/server/auth/session'; import { abrirComanda } from '@/server/services/comandas'; import { jsonBody,errorResponse } from '@/server/http';
+export async function POST(request:Request){try{const user=await requireSession();const body=await jsonBody(request);if(!body||!Array.isArray(body.mesas))throw new Error('MESAS_REQUIRED');const comanda=await abrirComanda(body.mesas as number[],user);return NextResponse.json(comanda,{status:201});}catch(e:any){if(e.message==='MESAS_REQUIRED')return NextResponse.json({erro:'Mesas obrigatórias',codigo:'VALIDATION_ERROR'},{status:400});return errorResponse(e);} }
